@@ -25,6 +25,12 @@ body{margin:0}
 img{max-width:100%}
 a{color:#A4552F}a:hover{color:#7E3F21}
 input::placeholder{color:rgba(244,236,225,0.6)}
+.marquee-track{display:inline-flex;width:max-content;animation:marquee 60s linear infinite}
+.marquee-item{display:inline-block;padding-left:40px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 .nav-mobile{display:none;position:relative}
 .nav-mobile summary{list-style:none;cursor:pointer;min-height:46px;display:flex;align-items:center;padding:0 20px;border:1px solid #D9B77E;color:#D9B77E;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase}
 .nav-mobile summary::-webkit-details-marker{display:none}
@@ -104,7 +110,7 @@ input::placeholder{color:rgba(244,236,225,0.6)}
   </section>
 
   <div aria-hidden="true" style="background: #A4552F; color: #FFFFFF; overflow: hidden; white-space: nowrap; padding: 18px 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 1.35rem">
-    <span style="display: inline-block; padding-left: 40px">Molded by the storms &#160;·&#160; Violent rush &#160;·&#160; Ice into liquid &#160;·&#160; Into shadows of forest &#160;·&#160; Caress of sun opens skies &#160;·&#160; She carries rivers of sorrow &#160;·&#160; Like the moon illuminated in the night &#160;·&#160; Summits of surrender &#160;·&#160; With wolves you’ll run &#160;·&#160; Echoes off the sandstone</span>
+    <div class="marquee-track"><span class="marquee-item">Molded by the storms &#160;·&#160; Violent rush &#160;·&#160; Ice into liquid &#160;·&#160; Into shadows of forest &#160;·&#160; Caress of sun opens skies &#160;·&#160; She carries rivers of sorrow &#160;·&#160; Like the moon illuminated in the night &#160;·&#160; Summits of surrender &#160;·&#160; With wolves you’ll run &#160;·&#160; Echoes off the sandstone &#160;·&#160; </span><span class="marquee-item">Molded by the storms &#160;·&#160; Violent rush &#160;·&#160; Ice into liquid &#160;·&#160; Into shadows of forest &#160;·&#160; Caress of sun opens skies &#160;·&#160; She carries rivers of sorrow &#160;·&#160; Like the moon illuminated in the night &#160;·&#160; Summits of surrender &#160;·&#160; With wolves you’ll run &#160;·&#160; Echoes off the sandstone &#160;·&#160; </span></div>
   </div>
 
   <section id="book" style="padding: 136px 40px 120px">
@@ -346,5 +352,6 @@ input::placeholder{color:rgba(244,236,225,0.6)}
 </div>
 
 <script>document.querySelectorAll('.nav-mobile nav a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').removeAttribute('open')})})</script>
+<script>(function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('section:not(:first-of-type) h2, section:not(:first-of-type) figure, #book p, #about img, #bodywork img, #buy img, blockquote');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.12});els.forEach(function(el){el.classList.add('reveal');io.observe(el)})})();</script>
 </body>
 </html>
