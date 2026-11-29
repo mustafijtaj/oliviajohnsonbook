@@ -1,0 +1,18 @@
+# Force HTTPS and the bare domain
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://oliviajohnsonbook.com%{REQUEST_URI} [L,R=301]
+
+# Keep repo/deploy files private
+<FilesMatch "^(README\.md|wrangler\.jsonc|\.assetsignore|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+# Cache images for a month
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+</IfModule>

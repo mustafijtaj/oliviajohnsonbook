@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://oliviajohnsonbook.netlify.app/sitemap.xml
+Sitemap: https://oliviajohnsonbook.com/sitemap.xml
