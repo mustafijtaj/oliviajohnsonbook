@@ -14,4 +14,3 @@ Plain HTML, no build step:
 - `robots.txt`, `sitemap.xml` – for search engines
 
 Pushing to `main` updates the live site through Hostinger's Git auto-deploy webhook.
-`wrangler.jsonc` / `.assetsignore` are only for the Cloudflare preview copy.
